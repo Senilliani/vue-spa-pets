@@ -1,5 +1,7 @@
 <template>
-  <h1 class="text-3xl font-bold underline">
-    Hello world!
-  </h1>
+  <HomePage />
 </template>
+
+<script setup lang="ts">
+import HomePage from './modules/landing/pages/HomePage.vue';
+</script>
