@@ -1,6 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomePage from '@/modules/landing/pages/HomePage.vue'
 import NotFound404 from '@/modules/common/pages/NotFound404.vue'
+import isAuthenticatedGuard from '@/modules/auth/guards/is-authenticated.guard'
 
 export const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -34,10 +35,10 @@ export const router = createRouter({
         {
           path: '/pet/:id',
           name: 'pet',
+          beforeEnter: [isAuthenticatedGuard],
           // props: true,
           props: (ruta) => {
             const id = +ruta.params.id!
-            console.log({ id })
 
             return isNaN(id) ? { id: 1 } : { id }
           },
