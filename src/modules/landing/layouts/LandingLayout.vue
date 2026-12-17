@@ -11,6 +11,7 @@
         <div class="space-x-4">
           <RouterLink to="/"> Home </RouterLink>
           <RouterLink to="/features"> Features </RouterLink>
+          <!-- exact-active-class="underline font-semibold" -->
           <RouterLink to="/pricing"> Pricing </RouterLink>
           <RouterLink to="/contact"> Contact </RouterLink>
         </div>
@@ -24,7 +25,12 @@
 
     <!-- Main -->
     <main class="flex-1 flex items-center justify-center">
-      <RouterView />
+      <!-- <RouterView /> -->
+      <router-view v-slot="{ Component }">
+        <keep-alive>
+          <component :is="Component" />
+        </keep-alive>
+      </router-view>
     </main>
     <!-- Fin Main -->
 
