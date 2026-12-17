@@ -31,6 +31,18 @@ export const router = createRouter({
           name: 'contact',
           component: () => import('@/modules/landing/pages/ContactPage.vue'),
         },
+        {
+          path: '/pet/:id',
+          name: 'pet',
+          // props: true,
+          props: (ruta) => {
+            const id = +ruta.params.id!
+            console.log({ id })
+
+            return isNaN(id) ? { id: 1 } : { id }
+          },
+          component: () => import('@/modules/pets/pages/PetPage.vue'),
+        },
       ],
     },
     // Auth
